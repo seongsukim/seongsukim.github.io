@@ -1,10 +1,10 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Font Faces (Cargo Wremena & System Fonts)
    ========================================================================== */
 @font-face {
   font-display: swap;
   font-family: "Wremena";
-  src: url("https://type.cargo.site/files/Wremena-Light.woff") format("woff");
+  src: url("assets/fonts/Wremena-Light.woff") format("woff");
   font-style: normal;
   font-weight: 200;
   unicode-range: U+0000-DFFF, U+F900-FFFD;
@@ -12,7 +12,7 @@
 @font-face {
   font-display: swap;
   font-family: "Wremena";
-  src: url("https://type.cargo.site/files/Wremena-Regular.woff") format("woff");
+  src: url("assets/fonts/Wremena-Regular.woff") format("woff");
   font-style: normal;
   font-weight: normal;
   unicode-range: U+0000-DFFF, U+F900-FFFD;
@@ -20,7 +20,7 @@
 @font-face {
   font-display: swap;
   font-family: "Wremena";
-  src: url("https://type.cargo.site/files/Wremena-Bold.woff") format("woff");
+  src: url("assets/fonts/Wremena-Bold.woff") format("woff");
   font-style: normal;
   font-weight: bold;
   unicode-range: U+0000-DFFF, U+F900-FFFD;
@@ -96,7 +96,7 @@ a:hover, a:active {
 }
 
 /* ==========================================================================
-   Left Map Backdrop (Only for pages with .has-backdrop)
+   Left Map Backdrop (Interactive Google Map)
    ========================================================================== */
 .map-backdrop {
   position: fixed;
@@ -104,35 +104,46 @@ a:hover, a:active {
   left: 0;
   width: 40%;
   height: 100vh;
-  z-index: 1;
+  z-index: 10; /* 마우스 클릭 및 인터랙션 보장 */
   background-color: #e5e3df;
 }
 
+.map-backdrop iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* ==========================================================================
-   Main Content Layout (Default: Left-aligned)
+   Main Content Layout
    ========================================================================== */
 .main-container {
   min-height: 100vh;
   width: 100%;
   display: flex;
-  justify-content: flex-start; /* 왼쪽 정렬 */
+  justify-content: flex-start;
   position: relative;
   z-index: 2;
 }
 
-/* Backdrop(지도)이 있는 페이지만 우측 60% 영역에 배치 */
+/* 지도(Backdrop)가 있는 페이지 레이아웃: 좌측 40% 지도 영역과 겹치지 않도록 분리 */
 body.has-backdrop .main-container {
-  justify-content: flex-end;
+  margin-left: 40%;
+  width: 60%;
+  justify-content: flex-start;
+  z-index: 20;
 }
 
 body.has-backdrop .content-wrapper {
-  width: 60%;
+  width: 100%;
+  max-width: 66rem;
+  padding: 6rem 4rem 8rem 4rem;
 }
 
 .content-wrapper {
   width: 100%;
   max-width: 66rem;
-  padding: 6rem 4rem 8rem 4rem; /* 좌측 정렬 여백 */
+  padding: 6rem 4rem 8rem 4rem;
   margin-left: 0;
 }
 
@@ -160,14 +171,14 @@ body.has-backdrop .content-wrapper {
 /* Video Section (Left-aligned) */
 .video-container {
   margin-bottom: 3.5rem;
-  text-align: left; /* 왼쪽 정렬 */
+  text-align: left;
 }
 
 .video-wrapper {
   position: relative;
   width: 100%;
   max-width: 500px;
-  margin: 0 0 1.5rem 0; /* 왼쪽 정렬 */
+  margin: 0 0 1.5rem 0;
   aspect-ratio: 640 / 480;
 }
 
@@ -185,7 +196,7 @@ body.has-backdrop .content-wrapper {
   font-style: italic;
   color: rgba(0, 0, 0, 0.85);
   margin-top: 0.8rem;
-  text-align: left; /* 왼쪽 정렬 */
+  text-align: left;
 }
 
 /* Text Content & Question List */
@@ -221,7 +232,7 @@ body.has-backdrop .content-wrapper {
   display: flex;
   flex-direction: column;
   gap: 3rem;
-  align-items: flex-start; /* 왼쪽 정렬 */
+  align-items: flex-start;
 }
 
 .image-item.full {
@@ -234,7 +245,7 @@ body.has-backdrop .content-wrapper {
   max-width: 500px;
   height: auto;
   display: block;
-  margin: 0; /* 왼쪽 정렬 */
+  margin: 0;
 }
 
 .image-row {
@@ -285,11 +296,13 @@ body.has-backdrop .content-wrapper {
   }
 
   body.has-backdrop .main-container {
-    justify-content: flex-start;
+    margin-left: 0;
+    width: 100%;
   }
 
   body.has-backdrop .content-wrapper {
     width: 100%;
+    padding: 2rem 1.5rem 5rem 1.5rem;
   }
 
   .content-wrapper {
